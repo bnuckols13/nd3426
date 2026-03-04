@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ND & Shame — Affinity Group</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary-teal: #5EEAD4;
+      --deep-teal: #14B8A6;
+      --sage-green: #87A878;
+      --warm-rose: #FDA4AF;
+      --soft-purple: #C084FC;
+      --calm-blue: #93C5FD;
+      --gentle-lavender: #B19CD9;
+      --midnight: #1E293B;
+      --slate: #475569;
+      --warm-gray: #6B6B6B;
+      --pearl: #F8FAFC;
+      --cream: #FFF8E7;
+
+      --gradient-calm: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-nature: linear-gradient(135deg, #5EEAD4 0%, #93C5FD 100%);
+      --gradient-warm: linear-gradient(135deg, #FDA4AF 0%, #C084FC 100%);
+      --gradient-earth: linear-gradient(135deg, #87A878 0%, #7BA7BC 100%);
+      --gradient-lavender: linear-gradient(135deg, #B19CD9 0%, #C084FC 100%);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: linear-gradient(135deg, #667eea12 0%, #FDA4AF10 100%);
+      min-height: 100vh;
+      color: var(--midnight);
+      overflow-x: hidden;
+    }
+
+    /* ── Background Orbs ── */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.22;
+      pointer-events: none;
+      animation: float 22s infinite ease-in-out;
+    }
+    .orb1 { width: 320px; height: 320px; background: var(--warm-rose);    top: -120px; right: -100px; }
+    .orb2 { width: 400px; height: 400px; background: var(--gentle-lavender); bottom: -160px; left: -140px; animation-delay: -7s; }
+    .orb3 { width: 240px; height: 240px; background: var(--primary-teal); top: 55%; right: 8%; animation-delay: -13s; }
+
+    @keyframes float {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33%      { transform: translate(28px,-28px) scale(1.08); }
+      66%      { transform: translate(-18px,18px) scale(0.93); }
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      animation: fadeIn 0.7s ease both;
+    }
+    .session-label {
+      display: inline-block;
+      background: var(--gradient-warm);
+      color: white;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 1.1rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: var(--gradient-warm);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      color: var(--warm-gray);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    /* ── Progress Bar ── */
+    .progress-wrap {
+      margin-bottom: 2rem;
+    }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--warm-gray);
+      margin-bottom: 0.4rem;
+    }
+    .progress-bar {
+      height: 6px;
+      background: rgba(192,132,252,0.15);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--gradient-warm);
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+
+    /* ── Nav Pills ── */
+    .nav-pills {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .nav-pill {
+      padding: 0.55rem 1.3rem;
+      border-radius: 50px;
+      background: white;
+      border: 2px solid transparent;
+      color: var(--slate);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+    .nav-pill:hover { transform: translateY(-2px); box-shadow: 0 5px 18px rgba(0,0,0,0.1); }
+    .nav-pill.active {
+      background: var(--gradient-warm);
+      color: white;
+    }
+
+    /* ── Pages ── */
+    .page { display: none; animation: fadeIn 0.5s ease both; }
+    .page.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.07);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .card.warm::before    { background: var(--gradient-warm); }
+    .card.nature::before  { background: var(--gradient-nature); }
+    .card.lavender::before{ background: var(--gradient-lavender); }
+    .card.earth::before   { background: var(--gradient-earth); }
+    .card.calm::before    { background: var(--gradient-calm); }
+
+    .card h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--midnight);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      color: white;
+    }
+    .icon-warm     { background: var(--gradient-warm); }
+    .icon-nature   { background: var(--gradient-nature); }
+    .icon-lavender { background: var(--gradient-lavender); }
+    .icon-earth    { background: var(--gradient-earth); }
+    .icon-calm     { background: var(--gradient-calm); }
+
+    .timing-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(192,132,252,0.12);
+      color: var(--soft-purple);
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      margin-left: auto;
+    }
+
+    /* ── Pass Reminder ── */
+    .pass-reminder {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: rgba(253,164,175,0.08);
+      border-left: 3px solid var(--warm-rose);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 1.5rem;
+      font-size: 0.92rem;
+      color: var(--slate);
+    }
+    .pass-reminder .sym { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.05rem; }
+
+    /* ── Info Blocks ── */
+    .info-block {
+      padding: 1.25rem 1.5rem;
+      border-radius: 14px;
+      margin-bottom: 1.25rem;
+    }
+    .info-block h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .info-block p, .info-block li {
+      color: var(--slate);
+      line-height: 1.75;
+      font-size: 0.96rem;
+    }
+    .info-block ul { padding-left: 1.25rem; }
+    .info-block li { margin-bottom: 0.3rem; }
+    .info-block.teal     { background: rgba(94,234,212,0.08);  }
+    .info-block.teal h3  { color: var(--deep-teal); }
+    .info-block.warm     { background: rgba(253,164,175,0.08); }
+    .info-block.warm h3  { color: #d97987; }
+    .info-block.lavender { background: rgba(177,156,217,0.1);  }
+    .info-block.lavender h3 { color: #8b5fb5; }
+    .info-block.sage     { background: rgba(135,168,120,0.1);  }
+    .info-block.sage h3  { color: #5a7a4a; }
+
+    /* ── Rose / Bud / Thorn ── */
+    .rbt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .rbt-card {
+      border-radius: 16px;
+      padding: 1.4rem;
+      text-align: center;
+    }
+    .rbt-card.rose   { background: rgba(253,164,175,0.12); border: 1.5px solid rgba(253,164,175,0.4); }
+    .rbt-card.bud    { background: rgba(135,168,120,0.12); border: 1.5px solid rgba(135,168,120,0.4); }
+    .rbt-card.thorn  { background: rgba(177,156,217,0.12); border: 1.5px solid rgba(177,156,217,0.4); }
+    .rbt-card .rbt-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .rbt-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .rbt-card.rose h4   { color: #c0566a; }
+    .rbt-card.bud h4    { color: #4d7a3a; }
+    .rbt-card.thorn h4  { color: #7a5ca8; }
+    .rbt-card p { font-size: 0.88rem; color: var(--slate); line-height: 1.5; }
+
+    /* ── Discussion Questions ── */
+    .disc-stack { display: flex; flex-direction: column; gap: 1.1rem; }
+    .disc-q {
+      background: var(--pearl);
+      border-radius: 14px;
+      padding: 1.2rem 1.4rem;
+      border-left: 4px solid var(--warm-rose);
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+    .disc-q:hover { transform: translateX(4px); box-shadow: 0 4px 16px rgba(253,164,175,0.2); }
+    .disc-q-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--warm-rose);
+      margin-bottom: 0.4rem;
+    }
+    .disc-q-label.teal   { color: var(--deep-teal); }
+    .disc-q-label.purple { color: #8b5fb5; }
+    .disc-q-label.sage   { color: #4d7a3a; }
+    .disc-q-text { color: var(--midnight); font-size: 0.97rem; line-height: 1.65; font-weight: 500; }
+
+    /* Border variants */
+    .disc-q.teal-border   { border-left-color: var(--deep-teal); }
+    .disc-q.purple-border { border-left-color: var(--gentle-lavender); }
+    .disc-q.sage-border   { border-left-color: var(--sage-green); }
+
+    /* ── Breakout Prompts ── */
+    .breakout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .breakout-card {
+      background: var(--pearl);
+      border-radius: 14px;
+      padding: 1.3rem;
+      border: 1.5px solid rgba(177,156,217,0.3);
+      transition: all 0.3s ease;
+    }
+    .breakout-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(177,156,217,0.15);
+      border-color: var(--gentle-lavender);
+    }
+    .breakout-card .bc-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8b5fb5;
+      margin-bottom: 0.5rem;
+    }
+    .breakout-card p { font-size: 0.93rem; color: var(--slate); line-height: 1.65; }
+
+    /* ── Closing Affirmations ── */
+    .affirmation-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .affirmation-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      background: rgba(253,164,175,0.06);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+    }
+    .affirmation-item .sym { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .affirmation-item p { color: var(--slate); font-size: 0.96rem; line-height: 1.65; }
+    .affirmation-item strong { color: var(--midnight); }
+
+    /* ── Safety Box ── */
+    .safety-box {
+      background: rgba(147,197,253,0.1);
+      border: 1.5px solid rgba(147,197,253,0.35);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .safety-box h4 { color: #2563a8; font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .safety-box p  { color: var(--slate); font-size: 0.92rem; line-height: 1.65; }
+
+    /* ── Buttons ── */
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .btn {
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      font-size: 0.97rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--gradient-warm);
+      color: white;
+      box-shadow: 0 4px 15px rgba(253,164,175,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(253,164,175,0.45); }
+    .btn-secondary {
+      background: white;
+      color: #8b5fb5;
+      border: 2px solid var(--gentle-lavender);
+    }
+    .btn-secondary:hover { background: rgba(177,156,217,0.08); }
+
+    /* ── Participation Notes ── */
+    .participation-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .participation-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.94rem;
+      color: var(--slate);
+      line-height: 1.6;
+    }
+    .participation-list .sym { font-size: 1rem; flex-shrink: 0; margin-top: 0.15rem; }
+
+    /* Highlight / pull quote */
+    .pull-quote {
+      border-left: 4px solid var(--warm-rose);
+      margin: 1.25rem 0;
+      padding: 0.75rem 1.25rem;
+      background: rgba(253,164,175,0.06);
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      color: var(--midnight);
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      h1 { font-size: 1.9rem; }
+      .container { padding: 1.2rem 1rem 3rem; }
+      .card { padding: 1.4rem; }
+      .nav-pill { font-size: 0.8rem; padding: 0.5rem 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Orbs -->
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="session-label">Neurodivergent Affinity Group · Session 10</div>
+      <h1>ND &amp; Shame</h1>
+      <p class="subtitle">
+        Exploring the particular weight of being told you're "too much" —<br>
+        and finding your way back to yourself.
+      </p>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <span id="progressLabel">Opening</span>
+        <span id="progressStep">1 of 5</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width:20%"></div>
+      </div>
+    </div>
+
+    <!-- Nav Pills -->
+    <div class="nav-pills">
+      <button class="nav-pill active"  onclick="showPage(0)">◈ Opening</button>
+      <button class="nav-pill"         onclick="showPage(1)">◎ Understanding</button>
+      <button class="nav-pill"         onclick="showPage(2)">✦ Large Group</button>
+      <button class="nav-pill"         onclick="showPage(3)">◇ Breakout</button>
+      <button class="nav-pill"         onclick="showPage(4)">❧ Closing</button>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- PAGE 0: OPENING -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <div class="page active" id="page0">
+
+      <!-- Safety Container -->
+      <div class="card warm">
+        <h2>
+          <div class="icon-circle icon-warm">❧</div>
+          Welcome
+          <span class="timing-badge">5 min</span>
+        </h2>
+
+        <div class="safety-box">
+          <h4>Before we begin</h4>
+          <p>
+            Today's topic — shame — is one of the most tender we explore together.
+            You don't need to share anything you're not ready to share.
+            Witnessing others is its own form of participation.
+            If something lands hard, that's okay. You're allowed to feel it.
+          </p>
+        </div>
+
+        <p style="color:var(--slate); line-height:1.75; margin-bottom:1.5rem;">
+          Shame thrives in silence and isolation. Simply showing up here — in community — 
+          is already an act of resistance against it.
+        </p>
+
+        <div class="info-block lavender">
+          <h3>Facilitator Note</h3>
+          <p>
+            Open with a brief grounding moment before check-in — a breath, a pause, a reminder 
+            that this is a brave space. Normalize that some folks may be quieter today, and that's 
+            completely welcome.
+          </p>
+        </div>
+
+        <ul class="participation-list">
+          <li><span class="sym">◆</span> <div><strong>Pass is always available.</strong> On any question, any activity, any moment.</div></li>
+          <li><span class="sym">◆</span> <div><strong>Stim, fidget, move</strong> — whatever keeps you regulated is welcome here.</div></li>
+          <li><span class="sym">◆</span> <div><strong>Step away</strong> if you need to. Get water, breathe, come back when ready.</div></li>
+          <li><span class="sym">◆</span> <div><strong>You don't have to fix anyone's pain</strong> — just be present with it.</div></li>
+          <li><span class="sym">◆</span> <div><strong>No advice-giving</strong> unless explicitly asked. Witnessing is enough.</div></li>
+        </ul>
+      </div>
+
+      <!-- Rose / Bud / Thorn -->
+      <div class="card warm">
+        <h2>
+          <div class="icon-circle icon-warm">✦</div>
+          Rose · Bud · Thorn
+          <span class="timing-badge">10–12 min</span>
+        </h2>
+
+        <p style="color:var(--slate); line-height:1.75; margin-bottom:1.5rem;">
+          A brief check-in to bring your whole self into the room. 
+          One word or one sentence is plenty — this is about landing here together, not performance.
+        </p>
+
+        <div class="rbt-grid">
+          <div class="rbt-card rose">
+            <div class="rbt-icon">🌹</div>
+            <h4>Rose</h4>
+            <p>Something good, bright, or that felt like a small win recently.</p>
+          </div>
+          <div class="rbt-card bud">
+            <div class="rbt-icon">🌱</div>
+            <h4>Bud</h4>
+            <p>Something growing, something you're looking forward to, or a seed of hope.</p>
+          </div>
+          <div class="rbt-card thorn">
+            <div class="rbt-icon">🌿</div>
+            <h4>Thorn</h4>
+            <p>Something hard, draining, or that's been weighing on you this week.</p>
+          </div>
+        </div>
+
+        <div class="pass-reminder">
+          <span class="sym">◇</span>
+          <div>Passes are always okay. You can share just one, two, or none of these. Listening counts.</div>
+        </div>
+      </div>
+
+      <!-- Topic Question -->
+      <div class="card lavender">
+        <h2>
+          <div class="icon-circle icon-lavender">◈</div>
+          Opening Topic Question
+          <span class="timing-badge">5 min</span>
+        </h2>
+
+        <p style="color:var(--slate); line-height:1.75; margin-bottom:1.5rem;">
+          Before we explore shame together, one grounding question to ease us in:
+        </p>
+
+        <div class="disc-q purple-border" style="margin-bottom:1.2rem;">
+          <div class="disc-q-label purple">Opening Question</div>
+          <div class="disc-q-text">
+            Is there a message you received growing up — about yourself, your behavior, 
+            or the way your brain works — that you've been quietly carrying ever since?
+            You don't have to share what it is, just: does something come to mind?
+          </div>
+        </div>
+
+        <div class="info-block lavender">
+          <h3>Facilitator Note</h3>
+          <p>
+            This question is intentionally gentle — it allows people to acknowledge the presence 
+            of something without having to name it yet. Nods, "yeah," and silence are all valid 
+            responses. You're warming the room, not opening the floodgates.
+          </p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <span></span>
+        <button class="btn btn-primary" onclick="showPage(1)">Understanding → </button>
+      </div>
+
+    </div><!-- /page0 -->
+
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- PAGE 1: UNDERSTANDING SHAME -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <div class="page" id="page1">
+
+      <div class="card lavender">
+        <h2>
+          <div class="icon-circle icon-lavender">◎</div>
+          What Is Shame?
+          <span class="timing-badge">10 min</span>
+        </h2>
+
+        <p style="color:var(--slate); line-height:1.75; margin-bottom:1.25rem;">
+          Shame is one of the most powerful and least-talked-about human emotions.
+          It's important to distinguish it from guilt, because they work very differently.
+        </p>
+
+        <div class="info-block teal">
+          <h3>Shame vs. Guilt</h3>
+          <ul>
+            <li><strong>Guilt</strong> says: "I did something bad." — It's about a behavior. It can motivate repair.</li>
+            <li><strong>Shame</strong> says: "I <em>am</em> bad." — It's about the self. It tends to lead to hiding, withdrawing, or attacking.</li>
+          </ul>
+        </div>
+
+        <div class="pull-quote">
+          "Shame is the intensely painful feeling or experience of believing that we are flawed 
+          and therefore unworthy of love and belonging."
+          <br><span style="font-size:0.85rem; color:var(--warm-gray); font-style:normal;">— Brené Brown, researcher</span>
+        </div>
+
+        <p style="color:var(--slate); line-height:1.75; margin-bottom:1.25rem;">
+          For neurodivergent people, shame often accumulates differently — not from one dramatic 
+          moment, but from thousands of small corrections, confused looks, missed expectations, 
+          and the quiet message that the way your brain works is a problem to be solved.
+        </p>
+
+        <div class="info-block warm">
+          <h3>Where ND Shame Often Comes From</h3>
+          <ul>
+            <li>Repeated correction for things that felt natural (stimming, talking too much, "not listening")</li>
+            <li>Hearing "you're so smart, but…" — potential framed as waste</li>
+            <li>Failing at things that seemed easy for everyone else</li>
+            <li>Being called lazy, dramatic, rude, or weird without understanding why</li>
+            <li>Learning to mask — and then feeling like the "real you" is too much to show</li>
+            <li>Being diagnosed (or self-identifying) late, and grieving lost years</li>
+          </ul>
+        </div>
+
+        <div class="info-block sage">
+          <h3>The Antidote to Shame</h3>
+          <p>
+            Research and clinical practice consistently point to the same thing: 
+            <strong>empathy and being witnessed.</strong> Shame cannot survive being spoken in 
+            a safe community. The simple act of saying "me too" can begin to dissolve what 
+            years of secrecy have built.
+          </p>
+        </div>
+
+        <div class="info-block lavender">
+          <h3>A Note on "Too Much"</h3>
+          <p>
+            Many ND folks hear some version of the same message: <em>you are too loud, too sensitive, 
+            too intense, too needy, too slow, too fast.</em> "Too much" is not a fact about who you are — 
+            it's feedback from environments that weren't built with your nervous system in mind.
+            <strong>Different is not deficient.</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="card nature">
+        <h2>
+          <div class="icon-circle icon-nature">◆</div>
+          How Shame Shows Up
+        </h2>
+
+        <p style="color:var(--slate); line-height:1.75; margin-bottom:1.25rem;">
+          Shame is a full-body experience. Knowing how it shows up — for you — is the first 
+          step toward working with it instead of being swallowed by it.
+        </p>
+
+        <div class="info-block teal">
+          <h3>Common Shame Responses</h3>
+          <ul>
+            <li><strong>Hiding / disappearing</strong> — going quiet, canceling, not sharing work</li>
+            <li><strong>Perfectionism</strong> — if I'm flawless, no one can criticize me</li>
+            <li><strong>People-pleasing</strong> — making myself small so I'm not "too much"</li>
+            <li><strong>Attacking</strong> — lashing out before someone can see the thing I'm ashamed of</li>
+            <li><strong>Numbing</strong> — food, screens, substances, anything to stop the feeling</li>
+            <li><strong>Over-explaining</strong> — justifying existence before anyone questions it</li>
+          </ul>
+        </div>
+
+        <div class="info-block lavender">
+          <h3>ND-Specific Patterns Worth Naming</h3>
+          <ul>
+            <li>Internalizing every "you're being difficult" as proof of brokenness</li>
+            <li>Masking so thoroughly that you don't know who you are without the performance</li>
+            <li>Burnout from the effort of performing neurotypicality, then feeling shame about the burnout</li>
+            <li>Shame spirals after social mistakes or misread cues</li>
+            <li>Deep shame around needs — asking for help, needing accommodations, not "just managing"</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="showPage(0)">← Opening</button>
+        <button class="btn btn-primary"   onclick="showPage(2)">Large Group →</button>
+      </div>
+
+    </div><!-- /page1 -->
+
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- PAGE 2: LARGE GROUP DISCUSSION -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <div class="page" id="page2">
+
+      <div class="card warm">
+        <h2>
+          <div class="icon-circle icon-warm">✦</div>
+          Large Group Discussion
+          <span class="timing-badge">15–18 min</span>
+        </h2>
+
+        <p style="color:var(--slate); margin-bottom:0.6rem; line-height:1.7;">
+          These questions are invitations, not requirements. One deep conversation is worth more 
+          than rushing through all five. Follow the group's energy and let it breathe.
+        </p>
+
+        <div class="pass-reminder">
+          <span class="sym">◇</span>
+          <div>Passes are always okay. Listening is full participation. You don't need to share to belong here.</div>
+        </div>
+
+        <div class="disc-stack">
+
+          <div class="disc-q">
+            <div class="disc-q-label">Opening into the Room</div>
+            <div class="disc-q-text">
+              What's one word that comes up for you when you hear the word "shame"?
+              You don't have to explain it — just name it if you want to.
+            </div>
+          </div>
+
+          <div class="disc-q">
+            <div class="disc-q-label">The "Too Much" Message</div>
+            <div class="disc-q-text">
+              Have you ever been told you're "too much" — too sensitive, too intense, 
+              too loud, too quiet, too needy? What impact did that have on how you see yourself?
+            </div>
+          </div>
+
+          <div class="disc-q teal-border">
+            <div class="disc-q-label teal">Shame & Masking</div>
+            <div class="disc-q-text">
+              Is there a part of yourself you've felt like you had to hide or manage around others?
+              What's it like to carry that?
+            </div>
+          </div>
+
+          <div class="disc-q purple-border">
+            <div class="disc-q-label purple">Shame & the Body</div>
+            <div class="disc-q-text">
+              Where do you feel shame in your body? Is there a physical sensation — tightness, 
+              heat, wanting to disappear — that you recognize?
+            </div>
+          </div>
+
+          <div class="disc-q teal-border">
+            <div class="disc-q-label teal">Moments of Relief</div>
+            <div class="disc-q-text">
+              Has there been a moment — a conversation, a community, a realization — 
+              where some shame lightened? What made that possible?
+            </div>
+          </div>
+
+          <div class="disc-q sage-border">
+            <div class="disc-q-label sage">Reframe</div>
+            <div class="disc-q-text">
+              Is there something about yourself that you used to feel ashamed of, 
+              that you've started to see differently — even slightly?
+            </div>
+          </div>
+
+        </div>
+
+        <div class="info-block lavender" style="margin-top:1.5rem;">
+          <h3>Facilitator Note</h3>
+          <p>
+            Watch for shame spirals in the room — someone sharing and then immediately minimizing 
+            ("sorry, that was too much"). Gently reflect back: "That wasn't too much. Thank you for 
+            trusting us with that." Modeling de-shaming language in real time is powerful.
+          </p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="showPage(1)">← Understanding</button>
+        <button class="btn btn-primary"   onclick="showPage(3)">Breakout →</button>
+      </div>
+
+    </div><!-- /page2 -->
+
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- PAGE 3: BREAKOUT -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <div class="page" id="page3">
+
+      <div class="card lavender">
+        <h2>
+          <div class="icon-circle icon-lavender">◇</div>
+          Breakout Pairs or Triads
+          <span class="timing-badge">12–15 min</span>
+        </h2>
+
+        <p style="color:var(--slate); line-height:1.75; margin-bottom:1rem;">
+          Shame dissolves most powerfully in small, safe witness. In pairs or triads, 
+          explore one or two of these prompts — at whatever depth feels right. 
+          Take turns. Mostly listen.
+        </p>
+
+        <div class="pass-reminder">
+          <span class="sym">◇</span>
+          <div>
+            Share only what you're genuinely comfortable with. You can explore a prompt abstractly, 
+            redirect to something related, or simply ask your partner a question instead.
+          </div>
+        </div>
+
+        <div class="breakout-grid">
+
+          <div class="breakout-card">
+            <div class="bc-num">Prompt 1</div>
+            <p>
+              What's a version of yourself that you've felt you had to hide or apologize for?
+              What would it mean to let that part of you just… exist?
+            </p>
+          </div>
+
+          <div class="breakout-card">
+            <div class="bc-num">Prompt 2</div>
+            <p>
+              Is there something your neurodivergent brain does that you used to feel shame about — 
+              that you've started (even slightly) to see as neutral or even a strength?
+            </p>
+          </div>
+
+          <div class="breakout-card">
+            <div class="bc-num">Prompt 3</div>
+            <p>
+              When shame shows up for you, what does it tend to make you do?
+              Hide? Perform? Go quiet? Over-explain? No right answer here.
+            </p>
+          </div>
+
+          <div class="breakout-card">
+            <div class="bc-num">Prompt 4</div>
+            <p>
+              What would you say to a younger version of yourself who was in the middle of 
+              one of those "too much" moments — if you could go back?
+            </p>
+          </div>
+
+          <div class="breakout-card">
+            <div class="bc-num">Prompt 5</div>
+            <p>
+              What does it feel like — even briefly — to be with someone who doesn't require 
+              you to manage yourself? Have you experienced that?
+            </p>
+          </div>
+
+          <div class="breakout-card">
+            <div class="bc-num">Prompt 6</div>
+            <p>
+              Is there one small thing you've stopped apologizing for? Or something you'd like to?
+            </p>
+          </div>
+
+        </div>
+
+        <div class="info-block sage" style="margin-top:1.5rem;">
+          <h3>Facilitator Note</h3>
+          <p>
+            When bringing the group back together, ask: "What's one word or phrase you're 
+            carrying from your breakout conversation?" — this allows people to share something 
+            without having to re-disclose the full story.
+          </p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="showPage(2)">← Large Group</button>
+        <button class="btn btn-primary"   onclick="showPage(4)">Closing →</button>
+      </div>
+
+    </div><!-- /page3 -->
+
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- PAGE 4: CLOSING -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <div class="page" id="page4">
+
+      <div class="card warm">
+        <h2>
+          <div class="icon-circle icon-warm">❧</div>
+          Integration &amp; Closing
+          <span class="timing-badge">8–10 min</span>
+        </h2>
+
+        <p style="color:var(--slate); line-height:1.75; margin-bottom:1.5rem;">
+          Before we close, a moment to land back in your own body and notice 
+          what you're taking with you from today.
+        </p>
+
+        <div class="info-block teal">
+          <h3>Facilitator: Closing Reflection Prompt</h3>
+          <p>
+            Invite one round of sharing — one word or one sentence: 
+            <em>"One thing I'm leaving here with today, or something that landed for me…"</em>
+            Passes always available. Go around only if energy supports it.
+          </p>
+        </div>
+      </div>
+
+      <!-- Affirmations -->
+      <div class="card lavender">
+        <h2>
+          <div class="icon-circle icon-lavender">◈</div>
+          Truths to Carry
+        </h2>
+
+        <p style="color:var(--slate); line-height:1.75; margin-bottom:1.5rem;">
+          These aren't toxic positivity. They're reframes earned by hard work — 
+          by people who have done exactly what this group does.
+        </p>
+
+        <div class="affirmation-list">
+
+          <div class="affirmation-item">
+            <span class="sym">◆</span>
+            <p><strong>"Too much" was never a fact about you.</strong> It was feedback from environments 
+            that weren't built to hold you. You were always exactly enough.</p>
+          </div>
+
+          <div class="affirmation-item">
+            <span class="sym">◆</span>
+            <p><strong>Shame thrives in silence — and you just spoke into it.</strong> Even being in this room 
+            is an act of courage.</p>
+          </div>
+
+          <div class="affirmation-item">
+            <span class="sym">◆</span>
+            <p><strong>The parts of you that were called "problems"</strong> were often your nervous system doing 
+            exactly what it needed to do to survive.</p>
+          </div>
+
+          <div class="affirmation-item">
+            <span class="sym">◆</span>
+            <p><strong>You don't have to earn belonging</strong> by making yourself smaller, quieter, 
+            or easier to understand.</p>
+          </div>
+
+          <div class="affirmation-item">
+            <span class="sym">◆</span>
+            <p><strong>Connection is the antidote to shame</strong> — and you practiced that today.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Closing Grounding -->
+      <div class="card nature">
+        <h2>
+          <div class="icon-circle icon-nature">◇</div>
+          Closing Moment
+          <span class="timing-badge">2 min</span>
+        </h2>
+
+        <p style="color:var(--slate); line-height:1.75; margin-bottom:1.25rem;">
+          Invite the group into a brief settling moment before everyone leaves.
+        </p>
+
+        <div class="info-block teal">
+          <h3>Suggested Closing Script</h3>
+          <p>
+            <em>"Take a breath if that feels okay. Notice your feet on the floor — 
+            your body in the chair. You showed up today, and that matters. 
+            You shared something or you held space for others — both are real contributions. 
+            Whatever you're carrying as you leave, you don't have to figure it out today. 
+            It's enough to have named it. See you next time."</em>
+          </p>
+        </div>
+
+        <div class="pull-quote">
+          Shame derives its power from being unspeakable. If we can share our story with someone 
+          who responds with empathy and understanding, shame cannot survive.
+          <br><span style="font-size:0.85rem; color:var(--warm-gray); font-style:normal;">— Brené Brown</span>
+        </div>
+      </div>
+
+      <!-- Resources / Next Steps -->
+      <div class="card earth">
+        <h2>
+          <div class="icon-circle icon-earth">◎</div>
+          If Today Was Heavy
+        </h2>
+
+        <p style="color:var(--slate); line-height:1.75; margin-bottom:1.25rem;">
+          Shame work is real work. Here are some gentle next steps:
+        </p>
+
+        <div class="info-block sage">
+          <h3>For Participants</h3>
+          <ul>
+            <li>Notice if you're self-criticizing on the way home — that's the shame talking, not the truth.</li>
+            <li>If something surfaced today that needs more space, bring it to your individual therapist.</li>
+            <li>Do something regulating tonight — not to fix or process, just to be in your body.</li>
+            <li>You don't have to be "okay" after a session like this. Let it settle at its own pace.</li>
+          </ul>
+        </div>
+
+        <div class="info-block lavender">
+          <h3>Possible Topics That Build on Today</h3>
+          <ul>
+            <li><strong>Masking &amp; Authentic Expression</strong> — shame's close companion</li>
+            <li><strong>Rejection Sensitivity (RSD)</strong> — when shame and rejection fear intertwine</li>
+            <li><strong>Self-Compassion as ND Practice</strong> — building a kinder inner voice</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="showPage(3)">← Breakout</button>
+        <button class="btn btn-primary"   onclick="showPage(0)">Start Again ◈</button>
+      </div>
+
+    </div><!-- /page4 -->
+
+  </div><!-- /container -->
+
+  <script>
+    const pageLabels = ['Opening', 'Understanding', 'Large Group', 'Breakout', 'Closing'];
+
+    function showPage(index) {
+      document.querySelectorAll('.page').forEach((p, i) => {
+        p.classList.toggle('active', i === index);
+      });
+      document.querySelectorAll('.nav-pill').forEach((p, i) => {
+        p.classList.toggle('active', i === index);
+      });
+
+      const pct = ((index + 1) / 5) * 100;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = pageLabels[index];
+      document.getElementById('progressStep').textContent = `${index + 1} of 5`;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
